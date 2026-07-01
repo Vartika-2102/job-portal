@@ -1,0 +1,150 @@
+{
+  "users": [
+    {
+      "id": "564bf54a-617b-4c7f-9c11-e6ecc6f7b8be",
+      "fullName": "Komal singh",
+      "email": "singhkomal@gmail.com",
+      "role": "recruiter",
+      "company": null,
+      "skills": [],
+      "bio": "",
+      "resume": null,
+      "passwordHash": "$2a$10$4FGabv8YJT99SXN0VbGnXuRf5QxCfazQzRt1qSLWXjJXyDKFKh.3m",
+      "createdAt": "2026-06-30T07:52:57.423Z"
+    },
+    {
+      "id": "92ab3dc8-92c0-4c55-95a5-c499d738fd75",
+      "fullName": "vartika",
+      "email": "singhvartika@gmail.com",
+      "role": "candidate",
+      "company": null,
+      "skills": [],
+      "bio": "",
+      "resume": "/uploads/1782812378397-Vartika_Singh_ATS_Resume_1Page.pdf",
+      "passwordHash": "$2a$10$LO7jliwP7vATt9/ejRQDzujkqqFlLMS68KAXyTIFcByuxTFfHMEey",
+      "createdAt": "2026-06-30T09:20:36.884Z"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "e529d503-987d-4a81-95f7-8ae4dafcb149",
+      "title": "Python Developer",
+      "company": "TCS",
+      "location": "Banglore",
+      "salary": "",
+      "experience": "1",
+      "jobType": "Full Time",
+      "vacancies": "",
+      "skills": "HTML,CSS, Javascript,  React, FastAPI (highly in demand) ,Flask ,Django",
+      "deadline": "2026-07-11",
+      "description": "A Python Developer is responsible for developing, testing, and maintaining backend applications using Python. They build REST APIs, integrate databases, write clean and efficient code, debug applications, and collaborate with frontend developers and other team members to deliver scalable software solutions.\n\nKey Responsibilities: \nDevelop backend applications using Python.\nBuild and maintain RESTful APIs (Flask, FastAPI, or Django).\nDesign and manage databases (MySQL, PostgreSQL, MongoDB).\nDebug, test, and optimize application performance.\nIntegrate third-party APIs and services.\nUse Git/GitHub for version control.\nCollaborate with cross-functional teams.                                                                                                              ",
+      "type": "Full Time",
+      "status": "open",
+      "postedBy": "564bf54a-617b-4c7f-9c11-e6ecc6f7b8be",
+      "createdAt": "2026-06-30T09:18:26.046Z"
+    },
+    {
+      "id": "job-1",
+      "title": "Frontend Developer",
+      "company": "Google",
+      "location": "Bangalore",
+      "salary": "10 LPA",
+      "experience": "2 Years",
+      "jobType": "Full Time",
+      "type": "Full Time",
+      "vacancies": "3",
+      "skills": "React, JavaScript",
+      "deadline": "2026-08-15",
+      "description": "Build modern frontend experiences for hiring workflows.",
+      "createdAt": "2026-06-25T07:05:52.407Z"
+    },
+    {
+      "id": "job-2",
+      "title": "Backend Developer",
+      "company": "Microsoft",
+      "location": "Hyderabad",
+      "salary": "12 LPA",
+      "experience": "1 Year",
+      "jobType": "Remote",
+      "type": "Remote",
+      "vacancies": "2",
+      "skills": "Node.js, APIs",
+      "deadline": "2026-08-30",
+      "description": "Create reliable APIs and services for job applications.",
+      "createdAt": "2026-06-25T07:05:52.408Z"
+    }
+  ],
+  "applications": [
+    {
+      "id": "cda84947-d85e-4624-8caf-3a4f70de95a6",
+      "jobId": "e529d503-987d-4a81-95f7-8ae4dafcb149",
+      "jobTitle": "Python Developer",
+      "candidateId": "92ab3dc8-92c0-4c55-95a5-c499d738fd75",
+      "candidateName": "vartika",
+      "recruiterId": "564bf54a-617b-4c7f-9c11-e6ecc6f7b8be",
+      "resume": "/uploads/1782812378397-Vartika_Singh_ATS_Resume_1Page.pdf",
+      "coverLetter": "",
+      "status": "Shortlisted",
+      "createdAt": "2026-06-30T09:39:45.228Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "675c5534-27c1-4f8f-958e-4bd1f902b9b5",
+      "unread": true,
+      "createdAt": "2026-06-30T09:49:54.755Z",
+      "role": "candidate",
+      "title": "Application Status Updated",
+      "message": "Your application for Python Developer is now \"Shortlisted\".",
+      "time": "Just now",
+      "icon": "bi bi-info-circle",
+      "color": "primary",
+      "userId": "92ab3dc8-92c0-4c55-95a5-c499d738fd75"
+    },
+    {
+      "id": "23f8eca1-1e14-41b1-99a0-138e63e18059",
+      "unread": true,
+      "createdAt": "2026-06-30T09:39:45.228Z",
+      "role": "recruiter",
+      "title": "New Application Received",
+      "message": "vartika applied for Python Developer.",
+      "time": "Just now",
+      "icon": "bi bi-file-earmark-person",
+      "color": "success"
+    },
+    {
+      "id": "890c74b7-6a72-4d63-a4c8-ddad6f856199",
+      "unread": true,
+      "createdAt": "2026-06-30T09:18:26.046Z",
+      "role": "recruiter",
+      "title": "New Job Posted",
+      "message": "Python Developer was posted successfully.",
+      "time": "Just now",
+      "icon": "bi bi-briefcase",
+      "color": "primary"
+    },
+    {
+      "id": "note-1",
+      "role": "recruiter",
+      "title": "New Application Received",
+      "message": "Rahul Sharma applied for Frontend Developer.",
+      "time": "5 mins ago",
+      "icon": "bi bi-file-earmark-person",
+      "color": "primary",
+      "unread": true,
+      "createdAt": "2026-06-25T07:05:52.408Z"
+    },
+    {
+      "id": "note-2",
+      "role": "recruiter",
+      "title": "Interview Scheduled",
+      "message": "Interview set with Priya Singh tomorrow.",
+      "time": "30 mins ago",
+      "icon": "bi bi-calendar-check",
+      "color": "success",
+      "unread": true,
+      "createdAt": "2026-06-25T07:05:52.408Z"
+    }
+  ],
+  "interviews": []
+}
