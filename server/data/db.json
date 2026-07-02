@@ -4,7 +4,7 @@
       "id": "564bf54a-617b-4c7f-9c11-e6ecc6f7b8be",
       "fullName": "Komal singh",
       "email": "singhkomal@gmail.com",
-      "role": "recruiter",
+      "role": "admin",
       "company": null,
       "skills": [],
       "bio": "",
@@ -31,7 +31,7 @@
       "title": "Python Developer",
       "company": "TCS",
       "location": "Banglore",
-      "salary": "",
+      "salary": "15 LPA",
       "experience": "1",
       "jobType": "Full Time",
       "vacancies": "",
@@ -90,6 +90,18 @@
   ],
   "notifications": [
     {
+      "id": "5df6f4a9-0c51-4cd3-a46f-88f1d89953ea",
+      "unread": true,
+      "createdAt": "2026-07-01T07:37:10.817Z",
+      "role": "candidate",
+      "userId": "92ab3dc8-92c0-4c55-95a5-c499d738fd75",
+      "title": "Interview Scheduled",
+      "message": "Your interview for Python Developer is scheduled.",
+      "time": "Just now",
+      "icon": "bi bi-calendar-check",
+      "color": "success"
+    },
+    {
       "id": "675c5534-27c1-4f8f-958e-4bd1f902b9b5",
       "unread": true,
       "createdAt": "2026-06-30T09:49:54.755Z",
@@ -146,5 +158,28 @@
       "createdAt": "2026-06-25T07:05:52.408Z"
     }
   ],
-  "interviews": []
+  "interviews": [
+    {
+      "id": "c110cd9e-a33c-4328-840c-521303b4e7aa",
+      "applicationId": "cda84947-d85e-4624-8caf-3a4f70de95a6",
+      "jobId": "e529d503-987d-4a81-95f7-8ae4dafcb149",
+      "jobTitle": "Python Developer",
+      "candidateId": "92ab3dc8-92c0-4c55-95a5-c499d738fd75",
+      "candidateName": "vartika",
+      "recruiterId": "564bf54a-617b-4c7f-9c11-e6ecc6f7b8be",
+      "scheduledAt": "2026-07-05T10:00",
+      "mode": "Online",
+      "notes": "",
+      "status": "Scheduled",
+      "createdAt": "2026-07-01T07:37:10.816Z"
+    }
+  ],
+  "savedJobs": [
+    {
+      "id": "33814757-a12b-4507-92b0-04816326a666",
+      "jobId": "e529d503-987d-4a81-95f7-8ae4dafcb149",
+      "candidateId": "92ab3dc8-92c0-4c55-95a5-c499d738fd75",
+      "createdAt": "2026-07-01T08:30:40.359Z"
+    }
+  ]
 }

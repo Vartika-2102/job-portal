@@ -1,57 +1,87 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { useParams, useNavigate } from "react-router-dom";
+import { updateJob } from "../../Services/jobService";
+import API from "../../Services/api";
 
 const EditJob = () => {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+
   const [job, setJob] = useState({
-    title: "Frontend Developer",
-    company: "Tech Solutions Pvt Ltd",
-    location: "Bangalore",
-    salary: "10 LPA",
-    experience: "2 Years",
+    title: "",
+    company: "",
+    location: "",
+    salary: "",
+    experience: "",
     jobType: "Full Time",
-    skills: "React, JavaScript, Redux",
-    description:
-      "Looking for a Frontend Developer with strong React.js experience.",
+    skills: "",
+    description: "",
   });
 
+  // Fetch existing job data to pre-fill the form
+  useEffect(() => {
+    const fetchJob = async () => {
+      try {
+        const { data } = await API.get(`/jobs/${id}`);
+        setJob({
+          title: data.title || "",
+          company: data.company || "",
+          location: data.location || "",
+          salary: data.salary || "",
+          experience: data.experience || "",
+          jobType: data.jobType || data.type || "Full Time",
+          skills: data.skills || "",
+          description: data.description || "",
+        });
+      } catch (err) {
+        setError(err.response?.data?.message || "Failed to load job.");
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchJob();
+  }, [id]);
+
   const handleChange = (e) => {
-    setJob({
-      ...job,
-      [e.target.name]: e.target.value,
-    });
+    setJob({ ...job, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    alert("Job Updated Successfully!");
-    console.log(job);
+    setSaving(true);
+    try {
+      await updateJob(id, job);
+      alert("Job updated successfully!");
+      navigate("/recruiter/manage-jobs");
+    } catch (err) {
+      alert(err.response?.data?.message || "Failed to update job.");
+    } finally {
+      setSaving(false);
+    }
   };
+
+  if (loading) return <div className="container py-5"><p>Loading job details...</p></div>;
+  if (error) return <div className="container py-5"><p className="text-danger">{error}</p></div>;
 
   return (
     <div className="container py-5">
       <div className="row justify-content-center">
-
         <div className="col-lg-10">
-
           <div className="card shadow-lg border-0">
 
             <div className="card-header bg-primary text-white py-3">
-              <h2 className="mb-0">
-                Edit Job Posting
-              </h2>
+              <h2 className="mb-0">Edit Job Posting</h2>
             </div>
 
             <div className="card-body p-4">
-
               <form onSubmit={handleSubmit}>
-
                 <div className="row">
 
-                  {/* Job Title */}
                   <div className="col-md-6 mb-3">
-                    <label className="form-label fw-semibold">
-                      Job Title
-                    </label>
-
+                    <label className="form-label fw-semibold">Job Title</label>
                     <input
                       type="text"
                       name="title"
@@ -62,12 +92,8 @@ const EditJob = () => {
                     />
                   </div>
 
-                  {/* Company Name */}
                   <div className="col-md-6 mb-3">
-                    <label className="form-label fw-semibold">
-                      Company Name
-                    </label>
-
+                    <label className="form-label fw-semibold">Company Name</label>
                     <input
                       type="text"
                       name="company"
@@ -78,12 +104,8 @@ const EditJob = () => {
                     />
                   </div>
 
-                  {/* Location */}
                   <div className="col-md-6 mb-3">
-                    <label className="form-label fw-semibold">
-                      Location
-                    </label>
-
+                    <label className="form-label fw-semibold">Location</label>
                     <input
                       type="text"
                       name="location"
@@ -94,12 +116,8 @@ const EditJob = () => {
                     />
                   </div>
 
-                  {/* Salary */}
                   <div className="col-md-6 mb-3">
-                    <label className="form-label fw-semibold">
-                      Salary Package
-                    </label>
-
+                    <label className="form-label fw-semibold">Salary Package</label>
                     <input
                       type="text"
                       name="salary"
@@ -109,12 +127,8 @@ const EditJob = () => {
                     />
                   </div>
 
-                  {/* Experience */}
                   <div className="col-md-6 mb-3">
-                    <label className="form-label fw-semibold">
-                      Experience Required
-                    </label>
-
+                    <label className="form-label fw-semibold">Experience Required</label>
                     <input
                       type="text"
                       name="experience"
@@ -124,12 +138,8 @@ const EditJob = () => {
                     />
                   </div>
 
-                  {/* Job Type */}
                   <div className="col-md-6 mb-3">
-                    <label className="form-label fw-semibold">
-                      Job Type
-                    </label>
-
+                    <label className="form-label fw-semibold">Job Type</label>
                     <select
                       name="jobType"
                       className="form-select"
@@ -144,12 +154,8 @@ const EditJob = () => {
                     </select>
                   </div>
 
-                  {/* Skills */}
                   <div className="col-12 mb-3">
-                    <label className="form-label fw-semibold">
-                      Required Skills
-                    </label>
-
+                    <label className="form-label fw-semibold">Required Skills</label>
                     <input
                       type="text"
                       name="skills"
@@ -159,50 +165,42 @@ const EditJob = () => {
                     />
                   </div>
 
-                  {/* Description */}
                   <div className="col-12 mb-4">
-                    <label className="form-label fw-semibold">
-                      Job Description
-                    </label>
-
+                    <label className="form-label fw-semibold">Job Description</label>
                     <textarea
                       name="description"
                       rows="6"
                       className="form-control"
                       value={job.description}
                       onChange={handleChange}
-                    ></textarea>
+                    />
                   </div>
 
                 </div>
 
-                {/* Buttons */}
                 <div className="d-flex gap-3">
-
                   <button
                     type="submit"
                     className="btn btn-primary px-4"
+                    disabled={saving}
                   >
-                    Update Job
+                    {saving ? "Saving..." : "Update Job"}
                   </button>
 
                   <button
-                    type="reset"
+                    type="button"
                     className="btn btn-outline-secondary px-4"
+                    onClick={() => navigate("/recruiter/manage-jobs")}
                   >
-                    Reset
+                    Cancel
                   </button>
-
                 </div>
 
               </form>
-
             </div>
 
           </div>
-
         </div>
-
       </div>
     </div>
   );
