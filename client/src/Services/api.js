@@ -14,9 +14,23 @@ API.interceptors.request.use((config) => {
       config.headers.Authorization = `Bearer ${token}`;
     }
   } catch {
-    // ignore parse errors, request goes out without auth header
+    // ignore parse errors
   }
   return config;
 });
+
+// Auto logout when token is expired or invalid (401 response)
+API.interceptors.response.use(
+  (response) => response, // success — return as is
+  (error) => {
+    if (error.response?.status === 401) {
+      // Clear user data from localStorage
+      localStorage.removeItem("user");
+      // Redirect to login page
+      window.location.href = "/login";
+    }
+    return Promise.reject(error);
+  }
+);
 
 export default API;

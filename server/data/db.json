@@ -23,6 +23,18 @@
       "resume": "/uploads/1782812378397-Vartika_Singh_ATS_Resume_1Page.pdf",
       "passwordHash": "$2a$10$LO7jliwP7vATt9/ejRQDzujkqqFlLMS68KAXyTIFcByuxTFfHMEey",
       "createdAt": "2026-06-30T09:20:36.884Z"
+    },
+    {
+      "id": "729e8c7f-489d-443f-99c9-ca5fa3b2c44b",
+      "fullName": "Anushka Singh",
+      "email": "singhanushka0108@gmail.com",
+      "role": "recruiter",
+      "company": null,
+      "skills": [],
+      "bio": "",
+      "resume": null,
+      "passwordHash": "$2a$10$uacvK.uEgRvJxtAchySg2.RgaDYbLgcoa0e4fP4PFCMzBxVyAvwZC",
+      "createdAt": "2026-07-06T08:09:37.760Z"
     }
   ],
   "jobs": [
