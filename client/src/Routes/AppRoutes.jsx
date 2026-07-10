@@ -1,43 +1,43 @@
 import { Routes, Route } from "react-router-dom";
 
 /* Public Pages */
-import Home from "../Pages/public/Home";
-import Login from "../Pages/public/Login";
-import Register from "../Pages/public/Register";
-import ForgotPassword from "../Pages/public/ForgotPassword";
-import Jobs from "../Pages/public/Jobs";
-import JobDetails from "../Pages/public/JobDetails";
-import Companies from "../Pages/public/Companies";
-import Services from "../Pages/public/Services";
-import About from "../Pages/public/About";
-import Contact from "../Pages/public/Contact";
+import Home from "../Pages/Public/Home";
+import Login from "../Pages/Public/Login";
+import Register from "../Pages/Public/Register";
+import ForgotPassword from "../Pages/Public/ForgotPassword";
+import Jobs from "../Pages/Public/Jobs";
+import JobDetails from "../Pages/Public/JobDetails";
+import Companies from "../Pages/Public/Companies";
+import Services from "../Pages/Public/Services";
+import About from "../Pages/Public/About";
+import Contact from "../Pages/Public/Contact";
 
 /* Candidate Pages */
-import CandidateDashboard from "../Pages/candidate/Dashboard";
-import Profile from "../Pages/candidate/Profile";
-import ResumeUpload from "../Pages/candidate/ResumeUpload";
-import SavedJobs from "../Pages/candidate/SavedJobs";
-import MyApplications from "../Pages/candidate/MyApplications";
-import Notifications from "../Pages/candidate/Notifications";
-import CandidateSettings from "../Pages/candidate/Settings";
+import CandidateDashboard from "../Pages/Candidate/Dashboard";
+import Profile from "../Pages/Candidate/Profile";
+import ResumeUpload from "../Pages/Candidate/ResumeUpload";
+import SavedJobs from "../Pages/Candidate/SavedJobs";
+import MyApplications from "../Pages/Candidate/MyApplications";
+import Notifications from "../Pages/Candidate/Notifications";
+import CandidateSettings from "../Pages/Candidate/Settings";
 
 /* Recruiter Pages */
-import RecruiterDashboard from "../Pages/recruiter/Dashboard";
-import PostJob from "../Pages/recruiter/PostJob";
-import ManageJobs from "../Pages/recruiter/ManageJobs";
-import EditJob from "../Pages/recruiter/EditJob";
-import ViewApplications from "../Pages/recruiter/ViewApplications";
-import CompanyProfile from "../Pages/recruiter/CompanyProfile";
-import Interviews from "../Pages/recruiter/Interviews";
-import RecruiterNotifications from "../Pages/recruiter/Notifications";
+import RecruiterDashboard from "../Pages/Recruiter/Dashboard";
+import PostJob from "../Pages/Recruiter/PostJob";
+import ManageJobs from "../Pages/Recruiter/ManageJobs";
+import EditJob from "../Pages/Recruiter/EditJob";
+import ViewApplications from "../Pages/Recruiter/ViewApplications";
+import CompanyProfile from "../Pages/Recruiter/CompanyProfile";
+import Interviews from "../Pages/Recruiter/Interviews";
+import RecruiterNotifications from "../Pages/Recruiter/Notifications";
 
 /* Admin Pages */
-import AdminDashboard from "../Pages/admin/Dashboard";
-import Users from "../Pages/admin/Users";
-import Recruiters from "../Pages/admin/Recruiters";
-import AdminJobs from "../Pages/admin/Jobs";
-import Analytics from "../Pages/admin/Analytics";
-import AdminSettings from "../Pages/admin/Settings";
+import AdminDashboard from "../Pages/Admin/Dashboard";
+import Users from "../Pages/Admin/Users";
+import Recruiters from "../Pages/Admin/Recruiters";
+import AdminJobs from "../Pages/Admin/Jobs";
+import Analytics from "../Pages/Admin/Analytics";
+import AdminSettings from "../Pages/Admin/Settings";
 
 /* Layouts */
 import MainLayout from "../layouts/MainLayout";
