@@ -40,13 +40,13 @@ import Analytics from "../Pages/Admin/Analytics";
 import AdminSettings from "../Pages/Admin/Settings";
 
 /* Layouts */
-import MainLayout from "../layouts/MainLayout";
-import CandidateLayout from "../layouts/CandidateLayout";
-import RecruiterLayout from "../layouts/RecruiterLayout";
-import AdminLayout from "../layouts/AdminLayout";
+import MainLayout from "../Layouts/MainLayout";
+import CandidateLayout from "../Layouts/CandidateLayout";
+import RecruiterLayout from "../Layouts/RecruiterLayout";
+import AdminLayout from "../Layouts/AdminLayout";
 
 /* Protected Route */
-import ProtectedRoute from "../components/common/ProtectedRoute";
+import ProtectedRoute from "../Components/common/ProtectedRoute";
 
 const AppRoutes = () => {
   return (
