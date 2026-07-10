@@ -1,6 +1,6 @@
 import React from "react";
-import Navbar from "../components/common/Navbar";
-import Footer from "../components/common/Footer";
+import Navbar from "../Components/Common/Navbar";
+import Footer from "../Components/Common/Footer";
 
 const MainLayout = ({ children }) => {
   return (

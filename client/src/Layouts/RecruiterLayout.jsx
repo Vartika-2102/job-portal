@@ -1,5 +1,5 @@
 import React from "react";
-import Sidebar from "../components/common/Sidebar";
+import Sidebar from "../Components/Common/Sidebar";
 
 const RecruiterLayout = ({ children }) => {
   return (
