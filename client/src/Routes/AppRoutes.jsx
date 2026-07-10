@@ -46,7 +46,7 @@ import RecruiterLayout from "../Layouts/RecruiterLayout";
 import AdminLayout from "../Layouts/AdminLayout";
 
 /* Protected Route */
-import ProtectedRoute from "../Components/common/ProtectedRoute";
+import ProtectedRoute from "../Components/Common/ProtectedRoute";
 
 const AppRoutes = () => {
   return (
