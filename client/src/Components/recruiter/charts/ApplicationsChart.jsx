@@ -8,7 +8,7 @@ import {
   CartesianGrid,
   Tooltip,
 } from "recharts";
-import { getMonthlyTrend } from "../../../services/dashboardService";
+import { getMonthlyTrend } from "../../../Services/dashboardService";
 // ^ adjust this relative path if your services folder is located elsewhere
 
 const ApplicationsChart = () => {

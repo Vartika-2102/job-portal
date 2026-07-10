@@ -6,7 +6,7 @@ import {
   ResponsiveContainer,
   LabelList,
 } from "recharts";
-import { getFunnel } from "../../../services/dashboardService";
+import { getFunnel } from "../../../Services/dashboardService";
 // ^ adjust this relative path if your services folder is located elsewhere
 
 const HiringFunnelChart = () => {

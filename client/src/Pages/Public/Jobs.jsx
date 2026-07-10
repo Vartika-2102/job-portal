@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import JobCard from "../../Components/jobs/JobCard";
-import JobFilter from "../../Components/jobs/JobFilter";
+import JobCard from "../../Components/Jobs/JobCard";
+import JobFilter from "../../Components/Jobs/JobFilter";
 import { getJobs } from "../../Services/jobService";
 
 const Jobs = () => {

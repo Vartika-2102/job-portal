@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { getDashboardStats } from "../../../services/dashboardService";
+import { getDashboardStats } from "../../../Services/dashboardService";
 // ^ adjust this relative path if your services folder is located elsewhere
 
 const StatsCards = () => {
