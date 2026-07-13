@@ -7,3 +7,6 @@ dist/
 .env
 
 .vscode/
+
+server/data/db.json
+server/uploads/

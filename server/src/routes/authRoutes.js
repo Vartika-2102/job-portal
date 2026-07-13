@@ -1,6 +1,7 @@
 import { Router } from "express";
 import bcrypt from "bcryptjs";
 import { randomUUID } from "node:crypto";
+import { body, validationResult } from "express-validator";
 import { readDb, writeDb } from "../db.js";
 import { signToken, protect } from "../middleware/auth.js";
 
@@ -12,28 +13,67 @@ const withoutPassword = (user) => {
   return safeUser;
 };
 
-router.post("/register", async (req, res) => {
+// Validation middleware helper
+const validate = (req, res, next) => {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    return res.status(400).json({
+      message: errors.array()[0].msg,
+      errors: errors.array(),
+    });
+  }
+  next();
+};
+
+// Register validation rules
+const registerRules = [
+  body("fullName")
+    .trim()
+    .notEmpty().withMessage("Full name is required.")
+    .isLength({ min: 2 }).withMessage("Full name must be at least 2 characters."),
+
+  body("email")
+    .trim()
+    .notEmpty().withMessage("Email is required.")
+    .isEmail().withMessage("Please enter a valid email address.")
+    .normalizeEmail(),
+
+  body("password")
+    .notEmpty().withMessage("Password is required.")
+    .isLength({ min: 6 }).withMessage("Password must be at least 6 characters.")
+    .matches(/\d/).withMessage("Password must contain at least one number."),
+
+  body("role")
+    .optional()
+    .isIn(["candidate", "recruiter", "admin"]).withMessage("Invalid role."),
+];
+
+// Login validation rules
+const loginRules = [
+  body("email")
+    .trim()
+    .notEmpty().withMessage("Email is required.")
+    .isEmail().withMessage("Please enter a valid email address.")
+    .normalizeEmail(),
+
+  body("password")
+    .notEmpty().withMessage("Password is required."),
+];
+
+router.post("/register", registerRules, validate, async (req, res) => {
   const { fullName, email, password, role = "candidate", company } = req.body;
 
-  if (!fullName || !email || !password) {
-    return res.status(400).json({ message: "Full name, email, and password are required." });
-  }
-  if (!["candidate", "recruiter", "admin"].includes(role)) {
-    return res.status(400).json({ message: "Invalid role." });
-  }
-
   const db = readDb();
-  const normalizedEmail = email.toLowerCase().trim();
-  const existingUser = db.users.find((u) => u.email === normalizedEmail);
+  const existingUser = db.users.find((u) => u.email === email);
   if (existingUser) {
-    return res.status(409).json({ message: "User already exists." });
+    return res.status(409).json({ message: "An account with this email already exists." });
   }
 
   const passwordHash = await bcrypt.hash(password, 10);
   const user = {
     id: randomUUID(),
     fullName,
-    email: normalizedEmail,
+    email,
     role,
     company: company || null,
     skills: [],
@@ -54,12 +94,10 @@ router.post("/register", async (req, res) => {
   });
 });
 
-router.post("/login", async (req, res) => {
+router.post("/login", loginRules, validate, async (req, res) => {
   const { email, password, role } = req.body;
   const db = readDb();
-  const user = db.users.find(
-    (u) => u.email === String(email || "").toLowerCase().trim()
-  );
+  const user = db.users.find((u) => u.email === email);
 
   if (!user) {
     return res.status(401).json({ message: "Invalid email or password." });
@@ -88,7 +126,10 @@ router.get("/profile", protect, (req, res) => {
   res.json(withoutPassword(user));
 });
 
-router.put("/profile", protect, async (req, res) => {
+router.put("/profile", protect, [
+  body("fullName").optional().trim().isLength({ min: 2 }).withMessage("Name must be at least 2 characters."),
+  body("bio").optional().trim().isLength({ max: 500 }).withMessage("Bio must be under 500 characters."),
+], validate, async (req, res) => {
   const db = readDb();
   const user = db.users.find((u) => u.id === req.user.id);
   if (!user) return res.status(404).json({ message: "User not found." });
@@ -105,15 +146,13 @@ router.put("/profile", protect, async (req, res) => {
 });
 
 // Change password
-router.put("/change-password", protect, async (req, res) => {
+router.put("/change-password", protect, [
+  body("currentPassword").notEmpty().withMessage("Current password is required."),
+  body("newPassword")
+    .isLength({ min: 6 }).withMessage("New password must be at least 6 characters.")
+    .matches(/\d/).withMessage("New password must contain at least one number."),
+], validate, async (req, res) => {
   const { currentPassword, newPassword } = req.body;
-
-  if (!currentPassword || !newPassword) {
-    return res.status(400).json({ message: "Current and new password are required." });
-  }
-  if (newPassword.length < 6) {
-    return res.status(400).json({ message: "New password must be at least 6 characters." });
-  }
 
   const db = readDb();
   const user = db.users.find((u) => u.id === req.user.id);
